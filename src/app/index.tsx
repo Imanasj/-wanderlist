@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import PlaceCard from "../../components/PlaceCard";
@@ -106,9 +107,23 @@ export default function Index() {
       <View style={styles.list}>
         <Text style={styles.listTitle}>Your added places</Text>
         {places.map((p) => (
-          <Text key={p.id} style={styles.listItem}>
-            {p.name} - {p.category}
-          </Text>
+          <Link
+            key={p.id}
+            href={{
+              pathname: "/place/[id]",
+              params: {
+                id: p.id,
+                name: p.name,
+                category: p.category,
+                notes: p.notes,
+              },
+            }}
+            asChild
+          >
+            <Pressable style={styles.listRow}>
+              <PlaceCard name={p.name} category={p.category} notes={p.notes} />
+            </Pressable>
+          </Link>
         ))}
       </View>
     </ScrollView>
@@ -174,8 +189,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     marginBottom: 8,
   },
-  listItem: {
-    fontSize: 14,
+  listRow: {
     marginBottom: 4,
   },
 });

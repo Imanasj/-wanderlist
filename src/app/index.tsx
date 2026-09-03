@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import PlaceCard from "../../components/PlaceCard";
 import { Place } from "../../lib/types";
+import { usePlaces } from "../../lib/places-context";
 
 const appName = "Wanderlist";
 const tagline = "Plan your next adventure";
@@ -10,7 +11,7 @@ const tagline = "Plan your next adventure";
 const validCategories = ["city", "nature", "food", "other"];
 
 export default function Index() {
-  const [places, setPlaces] = useState<Place[]>([]);
+  const { places, addPlace } = usePlaces();
   const [name, setName] = useState("");
   const [notes, setNotes] = useState("");
   const [category, setCategory] = useState("");
@@ -45,7 +46,7 @@ export default function Index() {
       category: category.trim().toLowerCase() as Place["category"],
     };
 
-    setPlaces([...places, newPlace]);
+    addPlace(newPlace);
     setName("");
     setNotes("");
     setCategory("");
@@ -111,12 +112,7 @@ export default function Index() {
             key={p.id}
             href={{
               pathname: "/place/[id]",
-              params: {
-                id: p.id,
-                name: p.name,
-                category: p.category,
-                notes: p.notes,
-              },
+              params: { id: p.id },
             }}
             asChild
           >

@@ -3,5 +3,5 @@ export type Place = {
   name: string;
   notes: string;
   category: "city" | "nature" | "food" | "other";
+  photoUri?: string;
 };
-
